@@ -47,29 +47,8 @@ Best regards,
 HR Management System
     """
     
-    html_body = f"""
-<html>
-<body>
-<h2>Leave Request Approved</h2>
-<p>Dear {employee_name},</p>
-<p>Your leave request has been <strong>approved</strong>.</p>
+    html_body = f"/app/templates/Leave/send_leave_approval_email.html"
 
-<h3>Leave Details:</h3>
-<ul>
-    <li><strong>Leave Type:</strong> {leave_type}</li>
-    <li><strong>Start Date:</strong> {start_date}</li>
-    <li><strong>End Date:</strong> {end_date}</li>
-    <li><strong>Total Days:</strong> {days}</li>
-</ul>
-
-{f'<p><strong>Approver Comments:</strong> {comments}</p>' if comments else ''}
-
-<p>Please ensure you have completed all pending tasks before your leave.</p>
-
-<p>Best regards,<br>HR Management System</p>
-</body>
-</html>
-    """
     
     return send_email(employee_email, subject, body, html_body)
 
